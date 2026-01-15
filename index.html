@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bonus & Wagering Calculator</title>
+  <meta name="description" content="A simple, transparent bonus and wagering calculator." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">%</div>
+      <div>
+        <h1>Bonus &amp; Wagering Calculator</h1>
+        <p class="subtitle">Estimate wagering volume, expected cost (by RTP), and completion pace.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Inputs</h2>
+
+      <div class="field">
+        <label for="deposit">Deposit amount</label>
+        <div class="row">
+          <input id="deposit" type="number" inputmode="decimal" min="0" step="0.01" value="100" />
+          <select id="currency" aria-label="Currency">
+            <option value="$">$</option>
+            <option value="€">€</option>
+            <option value="₴">₴</option>
+            <option value="₿">₿</option>
+          </select>
+        </div>
+        <small>Used to derive bonus when bonus is a percentage.</small>
+      </div>
+
+      <div class="field">
+        <label>Bonus</label>
+        <div class="toggle" role="tablist" aria-label="Bonus input type">
+          <button id="bonusTypePercent" class="tab active" type="button" role="tab" aria-selected="true">Percent</button>
+          <button id="bonusTypeAmount" class="tab" type="button" role="tab" aria-selected="false">Fixed amount</button>
+        </div>
+
+        <div class="row" id="bonusPercentRow">
+          <input id="bonusPercent" type="number" inputmode="decimal" min="0" step="0.01" value="100" />
+          <span class="unit">%</span>
+        </div>
+
+        <div class="row hidden" id="bonusAmountRow">
+          <input id="bonusAmount" type="number" inputmode="decimal" min="0" step="0.01" value="100" />
+          <span class="unit" id="bonusAmountCurrency">$</span>
+        </div>
+
+        <small>Enter bonus as percent of deposit or as a fixed amount.</small>
+      </div>
+
+      <div class="field">
+        <label for="wagerMultiplier">Wagering multiplier</label>
+        <div class="row">
+          <input id="wagerMultiplier" type="number" inputmode="decimal" min="0" step="0.1" value="35" />
+          <span class="unit">×</span>
+        </div>
+        <small>Example: 35× means you must wager 35 times the base amount.</small>
+      </div>
+
+      <div class="field">
+        <label for="wagerBase">Wagering base</label>
+        <select id="wagerBase">
+          <option value="bonus">Bonus only</option>
+          <option value="deposit_plus_bonus">Deposit + bonus</option>
+        </select>
+        <small>Choose which amount the multiplier is applied to.</small>
+      </div>
+
+      <div class="field">
+        <label for="rtp">Estimated RTP</label>
+        <div class="row">
+          <input id="rtp" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="96" />
+          <span class="unit">%</span>
+        </div>
+        <small>Used to estimate expected loss: expected loss ≈ wagering × (1 − RTP).</small>
+      </div>
+
+      <div class="field">
+        <label for="avgBet">Average bet size (optional)</label>
+        <div class="row">
+          <input id="avgBet" type="number" inputmode="decimal" min="0" step="0.01" value="1" />
+          <span class="unit" id="avgBetCurrency">$</span>
+        </div>
+        <small>Used to estimate how many bets are needed to complete wagering.</small>
+      </div>
+
+      <div class="field">
+        <label for="betsPerMinute">Pace (bets per minute, optional)</label>
+        <div class="row">
+          <input id="betsPerMinute" type="number" inputmode="decimal" min="0" step="0.1" value="12" />
+          <span class="unit">bets/min</span>
+        </div>
+        <small>Used to estimate completion time based on average bet size.</small>
+      </div>
+
+      <div class="actions">
+        <button id="resetBtn" type="button" class="secondary">Reset</button>
+        <button id="shareBtn" type="button" class="secondary">Copy share link</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Results</h2>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Bonus amount</div>
+          <div class="kpi-value" id="kpiBonusAmount">—</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Wagering required</div>
+          <div class="kpi-value" id="kpiWageringRequired">—</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Estimated expected loss</div>
+          <div class="kpi-value" id="kpiExpectedLoss">—</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Estimated completion time</div>
+          <div class="kpi-value" id="kpiTime">—</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>Breakdown</h3>
+      <dl class="breakdown">
+        <div>
+          <dt>Wagering base amount</dt>
+          <dd id="ddBaseAmount">—</dd>
+        </div>
+        <div>
+          <dt>House edge (1 − RTP)</dt>
+          <dd id="ddHouseEdge">—</dd>
+        </div>
+        <div>
+          <dt>Estimated number of bets</dt>
+          <dd id="ddBetsNeeded">—</dd>
+        </div>
+        <div>
+          <dt>Estimated net after wagering (deposit + bonus − expected loss)</dt>
+          <dd id="ddNetAfter">—</dd>
+        </div>
+      </dl>
+
+      <div class="note">
+        <strong>Note:</strong> These estimates are for planning and transparency only. Actual outcomes vary by game volatility,
+        wagering rules, and session variance.
+      </div>
+    </section>
+
+    <section class="card span2">
+      <h2>How it works</h2>
+      <ul class="bullets">
+        <li><strong>Bonus amount</strong> is either a fixed amount or <code>deposit × (percent / 100)</code>.</li>
+        <li><strong>Wagering required</strong> is <code>wagerBase × multiplier</code>.</li>
+        <li><strong>Expected loss</strong> uses RTP: <code>wagering × (1 − RTP)</code>.</li>
+        <li><strong>Completion time</strong> uses <code>bets = ceil(wagering / avgBet)</code> and pace.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">Tip</div>
+        <p>
+          If you want to finish wagering faster, increase your average bet size (within your risk limits) or increase your pace.
+          Higher variance games can swing results far from the expected loss.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>Made as a lightweight, static calculator. No tracking, no backend, no API.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

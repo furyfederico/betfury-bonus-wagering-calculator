@@ -1,0 +1,9 @@
+{
+  "name": "bonus-wagering-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/test.js",
+    "serve": "python3 -m http.server 5173"
+  }
+}
