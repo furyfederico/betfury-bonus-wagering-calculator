@@ -24,38 +24,6 @@ Useful entry points:
 
 > Note: This is an estimate for planning and transparency only. Actual outcomes vary by game volatility, wagering rules, and variance.
 
-
-## Separate repository requirement (Support Message Builder)
-
-The Support Message Builder must be developed in a **different repository** and should not be added to this calculator project.
-
-Beginner-friendly steps to create that separate repo:
-
-1. Create a new folder on your computer, for example `support-message-builder`.
-2. Open terminal in that folder and run:
-   ```bash
-   git init
-   ```
-3. Create three files for a static app:
-   - `index.html`
-   - `styles.css`
-   - `app.js`
-4. Test locally with:
-   ```bash
-   python3 -m http.server 5173
-   ```
-   then open `http://localhost:5173`.
-5. Create a new GitHub repository named `support-message-builder` and push:
-   ```bash
-   git add .
-   git commit -m "Initial Support Message Builder"
-   git branch -M main
-   git remote add origin <YOUR_NEW_REPO_URL>
-   git push -u origin main
-   ```
-
-This keeps `betfury-bonus-wagering-calculator` and Support Message Builder fully independent.
-
 ## Run locally
 
 No build tools required.
